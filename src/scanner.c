@@ -46,8 +46,6 @@ bool tree_sitter_airy_external_scanner_scan(
     }
 
     Scanner *scanner = (Scanner *)payload;
-    bool new_line = false;
-    uint8_t indent = 0;
 
     if (scanner->raw_state == STARTED_RAW) {
         for (;;) {
@@ -67,11 +65,14 @@ bool tree_sitter_airy_external_scanner_scan(
             }
             else if (lexer->lookahead == '\n') {
                 lexer->mark_end(lexer);
-                lexer->advance(lexer, true);
                 break;
             }
             else if (lexer->lookahead == '\r') {
-                lexer->advance(lexer, true);
+                lexer->mark_end(lexer);
+                lexer->advance(lexer, false);
+                if (lexer->lookahead == '\n') {
+                    break;
+                }
             }
             else {
                 lexer->advance(lexer, false);
@@ -91,7 +92,7 @@ bool tree_sitter_airy_external_scanner_scan(
             lexer->result_symbol = RAW_END;
             return true;
         }
-        else if (lexer->lookahead == '\n') {
+        else if (lexer->lookahead == '\n' || lexer->lookahead == '\r') {
             scanner->raw_state = NOT_IN_RAW;
             lexer->result_symbol = RAW_END;
             return true;
@@ -100,6 +101,9 @@ bool tree_sitter_airy_external_scanner_scan(
             assert(false);
         }
     }
+
+    bool new_line = false;
+    uint8_t indent = 0;
 
     for (;;) {
         if (lexer->lookahead == '\n') {
