@@ -46,7 +46,6 @@
     "prestart": "tree-sitter build --wasm",
     "start": "tree-sitter playground",
     "test": "node --test bindings/node/*_test.js",
-    "helix": "tree-sitter generate && nu -c \"cp queries/* ~/AppData/Roaming/helix/runtime/queries/plo\" && hx --grammar build"
-
+    "helix": "tree-sitter generate && nu -c \"cp queries/* ~/AppData/Roaming/helix/runtime/queries/airy/\" && hx --grammar build"
   }
 }
