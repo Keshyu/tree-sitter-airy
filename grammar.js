@@ -12,27 +12,16 @@ module.exports = grammar({
 
   word: $ => $.word,
   externals: $ => [
-    '(',
-    ')',
-    '[',
-    $.raw_content,
-    ']',
+    '(', ')',
+    '[', $.raw_content, ']',
     $.error_sentinel,
   ],
   supertypes: $ => [$.expression],
 
   rules: {
     source_file: $ => repeat($.expression),
-    expression: $ => choice(
-      $.phrase,
-      $.word,
-      $.raw,
-    ),
-    phrase: $ => seq(
-      '(',
-      repeat($.expression),
-      ')',
-    ),
+    expression: $ => choice($.phrase, $.word, $.raw),
+    phrase: $ => seq('(', repeat($.expression), ')'),
     word: $ => /[^\s()\[\]]+/,
     raw: $ => seq('[', $.raw_content, ']'),
   },
