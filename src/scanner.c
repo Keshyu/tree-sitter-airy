@@ -131,9 +131,10 @@ bool tree_sitter_airy_external_scanner_scan(
     if (new_line) {
         uint8_t last_indent = array_back(&scanner->levels)->indent;
         if (indent > last_indent) {
-            Level level;
-            level.n_unclosed = 0;
-            level.indent = indent;
+            Level level = {
+                .n_unclosed = 0,
+                .indent = indent,
+            };
             array_push(&scanner->levels, level);
             DBG("new level at %d\n", level.indent);
         } else {
@@ -155,9 +156,10 @@ bool tree_sitter_airy_external_scanner_scan(
                 uint8_t new_last_indent = array_back(&scanner->levels)->indent;
                 if (scanner->closing_indent > new_last_indent) {
                     scanner->closing = false;
-                    Level level;
-                    level.n_unclosed = 0;
-                    level.indent = scanner->closing_indent;
+                    Level level = {
+                        .n_unclosed = 0,
+                        .indent = scanner->closing_indent,
+                    };
                     array_push(&scanner->levels, level);
                     DBG("new level at %d\n", scanner->closing_indent);
                 }
@@ -244,9 +246,10 @@ void tree_sitter_airy_external_scanner_deserialize(
         array_reserve(&scanner->levels, levels_size);
 
         for (uint32_t i = 0; i < levels_size; i++) {
-            Level level;
-            level.indent = (uint8_t)buffer[size++];
-            level.n_unclosed = (uint8_t)buffer[size++];
+            Level level = {
+                .indent = (uint8_t)buffer[size++],
+                .n_unclosed = (uint8_t)buffer[size++],
+            };
             array_push(&scanner->levels, level);
         }
 
