@@ -3,9 +3,9 @@
 #include "tree_sitter/array.h"
 
 #ifdef DEBUG
-#define DBG(...) printf(__VA_ARGS__)
+#define DEBUG(...) printf(__VA_ARGS__)
 #else
-#define DBG(...)
+#define DEBUG(...)
 #endif
 
 enum TokenType {
@@ -136,7 +136,7 @@ bool tree_sitter_airy_external_scanner_scan(
                 .indent = indent,
             };
             array_push(&scanner->levels, level);
-            DBG("new level at %d\n", level.indent);
+            DEBUG("new level at %d\n", level.indent);
         } else {
             scanner->closing = true;
             scanner->closing_indent = indent;
@@ -146,7 +146,7 @@ bool tree_sitter_airy_external_scanner_scan(
     while (scanner->closing) {
         Level *last_level = array_back(&scanner->levels);
         if (last_level->n_unclosed > 0) {
-            DBG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
+            DEBUG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
             last_level->n_unclosed--;
             lexer->result_symbol = CLOSE_BRACKET;
             return true;
@@ -161,7 +161,7 @@ bool tree_sitter_airy_external_scanner_scan(
                         .indent = scanner->closing_indent,
                     };
                     array_push(&scanner->levels, level);
-                    DBG("new level at %d\n", scanner->closing_indent);
+                    DEBUG("new level at %d\n", scanner->closing_indent);
                 }
             } else {
                 scanner->closing = false;
@@ -172,7 +172,7 @@ bool tree_sitter_airy_external_scanner_scan(
     if (lexer->lookahead == '(') {
         lexer->advance(lexer, false);
         array_back(&scanner->levels)->n_unclosed++;
-        DBG("open at %d\n", array_back(&scanner->levels)->indent);
+        DEBUG("open at %d\n", array_back(&scanner->levels)->indent);
         lexer->result_symbol = OPEN_BRACKET;
         return true;
     }
@@ -180,7 +180,7 @@ bool tree_sitter_airy_external_scanner_scan(
         lexer->advance(lexer, false);
         Level *last_level = array_back(&scanner->levels);
         if (last_level->n_unclosed > 0) {
-            DBG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
+            DEBUG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
             last_level->n_unclosed--;
             lexer->result_symbol = CLOSE_BRACKET;
             return true;
