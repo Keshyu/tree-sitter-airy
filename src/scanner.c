@@ -9,11 +9,8 @@
 #endif
 
 enum TokenType {
-    OPEN_BRACKET,
-    CLOSE_BRACKET,
-    RAW_START,
-    RAW_CONTENT,
-    RAW_END,
+    OPEN_PAREN, OPEN_BRACE, CLOSE,
+    RAW_START, RAW_CONTENT, RAW_END,
     ERROR_SENTINEL
 };
 
@@ -148,7 +145,7 @@ bool tree_sitter_airy_external_scanner_scan(
         if (last_level->n_unclosed > 0) {
             DEBUG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
             last_level->n_unclosed--;
-            lexer->result_symbol = CLOSE_BRACKET;
+            lexer->result_symbol = CLOSE;
             return true;
         } else {
             if (scanner->levels.size >= 2) {
@@ -169,20 +166,21 @@ bool tree_sitter_airy_external_scanner_scan(
         }
     }
 
-    if (lexer->lookahead == '(') {
+    if (lexer->lookahead == '(' || lexer->lookahead == '{') {
         lexer->advance(lexer, false);
         array_back(&scanner->levels)->n_unclosed++;
+        if (lexer->lookahead == '(') { lexer->result_symbol = OPEN_PAREN; }
+        else { lexer->result_symbol = OPEN_BRACE; }
         DEBUG("open at %d\n", array_back(&scanner->levels)->indent);
-        lexer->result_symbol = OPEN_BRACKET;
         return true;
     }
-    else if (lexer->lookahead == ')') {
+    else if (lexer->lookahead == ')' || lexer->lookahead == '}') {
         lexer->advance(lexer, false);
         Level *last_level = array_back(&scanner->levels);
         if (last_level->n_unclosed > 0) {
-            DEBUG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
             last_level->n_unclosed--;
-            lexer->result_symbol = CLOSE_BRACKET;
+            lexer->result_symbol = CLOSE;
+            DEBUG("close %dth at %d\n", last_level->n_unclosed, last_level->indent);
             return true;
         }
     }

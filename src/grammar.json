@@ -15,7 +15,11 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "phrase"
+          "name": "call_phrase"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "data_phrase"
         },
         {
           "type": "SYMBOL",
@@ -27,7 +31,7 @@
         }
       ]
     },
-    "phrase": {
+    "call_phrase": {
       "type": "SEQ",
       "members": [
         {
@@ -42,14 +46,34 @@
           }
         },
         {
+          "type": "SYMBOL",
+          "name": "close"
+        }
+      ]
+    },
+    "data_phrase": {
+      "type": "SEQ",
+      "members": [
+        {
           "type": "STRING",
-          "value": ")"
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "close"
         }
       ]
     },
     "word": {
       "type": "PATTERN",
-      "value": "[^\\s()\\[\\]]+"
+      "value": "[^\\s(){}\\[\\]]+"
     },
     "raw": {
       "type": "SEQ",
@@ -84,7 +108,11 @@
     },
     {
       "type": "STRING",
-      "value": ")"
+      "value": "{"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "close"
     },
     {
       "type": "STRING",

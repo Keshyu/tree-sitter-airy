@@ -12,7 +12,7 @@ module.exports = grammar({
 
   word: $ => $.word,
   externals: $ => [
-    '(', ')',
+    '(', '{', $.close,
     '[', $.raw_content, ']',
     $.error_sentinel,
   ],
@@ -20,9 +20,10 @@ module.exports = grammar({
 
   rules: {
     source_file: $ => repeat($.expression),
-    expression: $ => choice($.phrase, $.word, $.raw),
-    phrase: $ => seq('(', repeat($.expression), ')'),
-    word: $ => /[^\s()\[\]]+/,
+    expression: $ => choice($.call_phrase, $.data_phrase, $.word, $.raw),
+    call_phrase: $ => seq('(', repeat($.expression), $.close),
+    data_phrase: $ => seq('{', repeat($.expression), $.close),
+    word: $ => /[^\s(){}\[\]]+/,
     raw: $ => seq('[', $.raw_content, ']'),
   },
 });

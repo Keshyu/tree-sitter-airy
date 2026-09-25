@@ -4,7 +4,11 @@
     "named": true,
     "subtypes": [
       {
-        "type": "phrase",
+        "type": "call_phrase",
+        "named": true
+      },
+      {
+        "type": "data_phrase",
         "named": true
       },
       {
@@ -18,13 +22,36 @@
     ]
   },
   {
-    "type": "phrase",
+    "type": "call_phrase",
     "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
+        {
+          "type": "close",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "data_phrase",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "close",
+          "named": true
+        },
         {
           "type": "expression",
           "named": true
@@ -68,10 +95,6 @@
     "named": false
   },
   {
-    "type": ")",
-    "named": false
-  },
-  {
     "type": "[",
     "named": false
   },
@@ -80,11 +103,19 @@
     "named": false
   },
   {
+    "type": "close",
+    "named": true
+  },
+  {
     "type": "raw_content",
     "named": true
   },
   {
     "type": "word",
     "named": true
+  },
+  {
+    "type": "{",
+    "named": false
   }
 ]
